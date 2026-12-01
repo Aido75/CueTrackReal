@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>CueTrack | Log Game</title>
+</head>
+
+<body>
+
+<header>
+    <h1>Log a Game 🎱</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/log-game.html">Log Game</a>
+        <a href="/game-history.html">Game History</a>
+        <a href="/practice.html">Practice</a>
+    </nav>
+</header>
+
+<main>
+    <section>
+        <h2>Record a New Game</h2>
+        <p>Enter the details of your billiards game below.</p>
+
+        <form id="gameForm">
+            <div>
+                <label for="date">Date:</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div>
+                <label for="opponent">Opponent:</label>
+                <select id="opponent" name="opponentId" required>
+                    <option value="">Select an opponent</option>
+                </select>
+
+                <button type="button" id="addOpponentButton">
+                    + New Opponent
+                </button>
+            </div>
+            <div>
+                <label for="result">Result:</label>
+                <select id="result" name="result" required>
+                    <option value="">Select a result</option>
+                    <option value="Win">Win</option>
+                    <option value="Loss">Loss</option>
+                </select>
+            </div>
+            <div>
+                <label for="venue">Venue:</label>
+                <input type="text" id="venue" name="venue" maxlength="45">
+            </div>
+            <div>
+                <label for="tableSize">Table Size (ft):</label>
+                <input type="number" id="tableSize" name="tableSize"
+                       min="0.1" max="99.9" step="0.1">
+            </div>
+            <div>
+                <label for="cueWeight">Cue Weight (oz):</label>
+                <input type="number" id="cueWeight" name="cueWeight"
+                       min="0.1" max="999.9" step="0.1">
+            </div>
+            <div>
+                <label for="scratches">Scratches:</label>
+                <input type="number" id="scratches" name="scratches"
+                       min="0" value="0" required>
+            </div>
+
+            <div>
+                <label for="longestRun">Longest Run:</label>
+                <input type="number" id="longestRun" name="longestRun"
+                       min="0" value="0" required>
+            </div>
+            <div>
+                <label for="notes">Notes:</label>
+                <textarea id="notes" name="notes" rows="4"></textarea>
+            </div>
+
+            <button type="submit" disabled>Save Game</button>
+            
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>CueTrack - Billiards Performance Tracker</p>
+</footer>
+
+</body>
+</html>
