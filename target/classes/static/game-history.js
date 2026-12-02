@@ -7,6 +7,20 @@ function addCell(row, value) {
     row.appendChild(cell);
 }
 
+async function deleteGame(gameId) {
+
+    const response = await fetch("/api/games/" + gameId, {
+        method: "DELETE"
+    });
+
+    if (!response.ok) {
+        alert("Unable to delete game.");
+        return;
+    }
+
+    loadGames();
+}
+
 async function loadGames() {
 
     const response = await fetch("/api/games");
@@ -16,6 +30,7 @@ async function loadGames() {
     console.log(games);
 
     const tableBody = document.getElementById("gameTableBody");
+    tableBody.innerHTML = "";
 
     for (const game of games) {
 
@@ -37,7 +52,9 @@ async function loadGames() {
         deleteButton.textContent = "Delete";
         deleteButton.type = "button";
         deleteButton.addEventListener("click", function() {
-            console.log(game.gameId);
+            if (confirm("Are you sure you want to delete this game?")) {
+                deleteGame(game.gameId);
+            }
         });
 
         actionCell.appendChild(deleteButton);

@@ -73,7 +73,20 @@ public class GameController {
         return toResponse(gameRepository.save(game));
     }
      */
+    // Delete an existing game
+    @DeleteMapping("/{id}")
+    @Transactional
+    public void deleteGame(@PathVariable Integer id) {
 
+        if (!gameRepository.existsById(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Game not found."
+            );
+        }
+
+        gameRepository.deleteById(id);
+    }
     // Convert game data into response data
     private GameResponse toResponse(Game game) {
 
