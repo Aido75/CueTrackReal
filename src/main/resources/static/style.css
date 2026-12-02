@@ -6,10 +6,6 @@ body {
     line-height: 1.6;
 }
 
-selector {
-    property: value;
-}
-
 main {
     max-width: 1200px;
     margin: 32px auto;
@@ -22,8 +18,8 @@ section {
     margin-bottom: 24px;
     border-radius: 10px;
     border: 1px solid #30483a;
+    overflow-x: auto;
 }
-
 section h2 {
     margin-top: 0;
     color: #86efac;
@@ -96,10 +92,6 @@ th {
 
 tbody tr:hover {
     background-color: #243b2e;
-}
-
-section {
-    overflow-x: auto;
 }
 
 #gameTable button {
