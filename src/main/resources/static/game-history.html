@@ -2,18 +2,28 @@
 <html lang="en">
 
 <head>
+
+    <!-- link to CSS stylesheet-->
     <link rel="stylesheet" href="/style.css">
+
+    <!-- Device Scaling -->
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser Tab Title -->
+
     <title>CueTrack | Game History</title>
 </head>
 
+<!-- Visible content -->
 <body>
 
+<!-- header -->
 <header>
     <h1>Game History 🎱</h1>
 
+    <!-- navigation links to other pages-->
     <nav>
         <a href="/">Home</a>
         <a href="/log-game.html">Log Game</a>
@@ -22,12 +32,19 @@
     </nav>
 </header>
 
+<!-- Main page content-->
 <main>
+
+    <!-- Section for viewing the recorded games -->
     <section>
         <h2>Recorded Games</h2>
         <p>View and manage your previous billiards games.</p>
 
+        <!-- Table that displays the actual recorded
+        game info -->
         <table id="gameTable">
+
+            <!-- this thread holds the table column heading -->
             <thead>
             <tr>
                 <th>Date</th>
@@ -42,6 +59,9 @@
                 <th>Actions</th>
             </tr>
             </thead>
+
+            <!-- This is the table body. it gets populated
+            by my javascript stuff found in game-history.js-->
             <tbody id="gameTableBody">
 
             </tbody>
@@ -49,10 +69,13 @@
     </section>
 </main>
 
+<!-- footer-->
 <footer>
     <p>CueTrack - Billiards Performance Tracker</p>
 </footer>
 
+<!-- This loads the javascript for displaying AND
+deleting games -->
 <script src="/game-history.js"></script>
 
 </body>
