@@ -1,3 +1,7 @@
+/* 1. Global Styling */
+
+/* Sets the default colors, font, and spacing
+   for all of my pages */
 body {
     background-color: #101b16;
     color: #e5e7eb;
@@ -6,12 +10,19 @@ body {
     line-height: 1.6;
 }
 
+/* 2. Page Layout */
+
+/* Keeps the main content centered and prevents
+   it from getting ridiculously wide */
 main {
     max-width: 1200px;
     margin: 32px auto;
     padding: 0 20px;
 }
 
+/* Gives each section its own background, border,
+   spacing, and nice rounded corners.
+   Also allows horizontal scrolling if needed */
 section {
     background-color: #1b2b23;
     padding: 24px;
@@ -20,25 +31,35 @@ section {
     border: 1px solid #30483a;
     overflow-x: auto;
 }
+
+/* Styles the headings within each section */
 section h2 {
     margin-top: 0;
     color: #86efac;
 }
 
+/* 3. Form Styling */
+
+/* Limits the width of my forms */
 form {
     max-width: 600px;
 }
 
+/* Gives each form field some breathing room */
 form div {
     margin-bottom: 16px;
 }
 
+/* Makes the labels bold and places them
+   above their corresponding input fields */
 label {
     display: block;
     font-weight: bold;
     margin-bottom: 6px;
 }
 
+/* Gives all of my inputs, dropdowns, and text areas
+   a consistent appearance */
 input, select, textarea {
     width: 100%;
     padding: 10px;
@@ -50,10 +71,15 @@ input, select, textarea {
     box-sizing: border-box;
 }
 
+/* Highlights the field that the user is
+   currently interacting with */
 input:focus, select:focus, textarea:focus {
     outline: 2px solid #27834e;
 }
 
+/* 4. Button Styling */
+
+/* Default appearance for all of my buttons */
 button {
     background-color: #27834e;
     color: white;
@@ -65,43 +91,64 @@ button {
     cursor: pointer;
 }
 
+/* Changes the button color when the user
+   hovers over it */
 button:hover {
     background-color: #329c60;
 }
 
+/* Gives the new opponent button some space
+   underneath the dropdown */
 #addOpponentButton {
     margin-top: 8px;
 }
 
+/* 5. Game History Table */
+
+/* Sets up the table and allows it to use
+   the full width of its container */
 table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
 }
 
+/* Adds spacing and borders to the table cells
+   so everything is nice and readable */
 th, td {
     padding: 12px;
     text-align: left;
     border-bottom: 1px solid #30483a;
 }
 
+/* Gives the table headings their own appearance */
 th {
     background-color: #192c22;
     color: #86efac;
 }
 
+/* Highlights the game that the user is
+   currently hovering over */
 tbody tr:hover {
     background-color: #243b2e;
 }
 
+/* Makes the delete buttons red instead of green.
+   We are deleting stuff after all */
 #gameTable button {
     background-color: #b91c1c;
 }
 
+/* Changes the shade of red when hovering
+   over the delete button */
 #gameTable button:hover {
     background-color: #dc2626;
 }
 
+/* 6. Main Content Links */
+
+/* Makes the links in my main content look
+   like actual buttons instead of regular hyperlinks */
 main a {
     display: inline-block;
     background-color: #27834e;
@@ -113,10 +160,16 @@ main a {
     font-weight: bold;
 }
 
+/* Gives the links the same hover effect
+   as my regular buttons */
 main a:hover {
     background-color: #329c60;
 }
 
+/* 7. Footer Styling */
+
+/* Centers the footer and separates it from
+   the rest of the page with a border */
 footer {
     text-align: center;
     color: #91aa9b;

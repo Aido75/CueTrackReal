@@ -2,18 +2,26 @@
 <html lang="en">
 
 <head>
+
+    <!-- link to CSS stylesheet-->
     <link rel="stylesheet" href="/style.css">
+
+    <!-- Device scaling-->
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser Tab Title -->
     <title>CueTrack | Log Game</title>
 </head>
-
+<!-- Visible Content on the page-->
 <body>
 
+<!-- page header-->
 <header>
     <h1>Log a Game 🎱</h1>
 
+    <!-- navigation links to other pages-->
     <nav>
         <a href="/">Home</a>
         <a href="/log-game.html">Log Game</a>
@@ -22,26 +30,38 @@
     </nav>
 </header>
 
+<!-- main page content -->
 <main>
+
+    <!-- Game recording section -->
     <section>
         <h2>Record a New Game</h2>
         <p>Enter the details of your billiards game below.</p>
 
+        <!-- Form for collecting game data -->
         <form id="gameForm">
+
+            <!-- Date of Game -->
             <div>
                 <label for="date">Date:</label>
                 <input type="date" id="date" name="date" required>
             </div>
+
+            <!-- Opponent Selection or Creation -->
             <div>
                 <label for="opponent">Opponent:</label>
                 <select id="opponent" name="opponentId" required>
                     <option value="">Select an opponent</option>
                 </select>
 
+                <!-- This allows me to add an opponent without submitting
+                a game form-->
                 <button type="button" id="addOpponentButton">
                     + New Opponent
                 </button>
             </div>
+
+            <!-- Game Result selection. Win or Loss only -->
             <div>
                 <label for="result">Result:</label>
                 <select id="result" name="result" required>
@@ -50,46 +70,63 @@
                     <option value="Loss">Loss</option>
                 </select>
             </div>
+
+            <!-- Location of the Game -->
             <div>
                 <label for="venue">Venue:</label>
                 <input type="text" id="venue" name="venue" maxlength="45">
             </div>
+
+            <!-- Table Size in Feet -->
             <div>
                 <label for="tableSize">Table Size (ft):</label>
                 <input type="number" id="tableSize" name="tableSize"
                        min="0.1" max="99.9" step="0.1">
             </div>
+
+            <!-- Cue Weight in Ounces -->
             <div>
                 <label for="cueWeight">Cue Weight (oz):</label>
                 <input type="number" id="cueWeight" name="cueWeight"
                        min="0.1" max="999.9" step="0.1">
             </div>
+
+            <!-- Number of scratches, with a default of 0.
+            looks very cool. -->
             <div>
                 <label for="scratches">Scratches:</label>
                 <input type="number" id="scratches" name="scratches"
                        min="0" value="0" required>
             </div>
 
+            <!-- Longest Run. Required for game data -->
             <div>
                 <label for="longestRun">Longest Run:</label>
                 <input type="number" id="longestRun" name="longestRun"
                        min="0" value="0" required>
             </div>
+
+            <!-- Aditional notes for the game. Makes each one
+            memorable and allows studying later.-->
             <div>
                 <label for="notes">Notes:</label>
                 <textarea id="notes" name="notes" rows="4"></textarea>
             </div>
 
+            <!-- The button that submits the form -->
             <button type="submit">Save Game</button>
 
         </form>
     </section>
 </main>
 
+<!-- footer-->
 <footer>
     <p>CueTrack - Billiards Performance Tracker</p>
 </footer>
 
+<!-- Load the JavaScript "log-game.js" for submission
+and opponent management -->
 <script src="/log-game.js"></script>
 
 </body>
