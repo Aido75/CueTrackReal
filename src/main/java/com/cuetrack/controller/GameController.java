@@ -45,7 +45,7 @@ public class GameController {
         return responses;
     }
 
-    /*
+
     // Record a new game
     @PostMapping
     @Transactional
@@ -72,7 +72,7 @@ public class GameController {
 
         return toResponse(gameRepository.save(game));
     }
-     */
+
     // Delete an existing game
     @DeleteMapping("/{id}")
     @Transactional
