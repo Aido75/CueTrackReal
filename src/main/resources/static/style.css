@@ -135,16 +135,17 @@ tbody tr:hover {
 
 /* Makes the delete buttons red instead of green.
    We are deleting stuff after all */
-#gameTable button {
+/* Styles the delete buttons in both history tables */
+#gameTable button,
+#practiceTable button {
     background-color: #b91c1c;
 }
 
-/* Changes the shade of red when hovering
-   over the delete button */
-#gameTable button:hover {
+/* Highlights the delete buttons when hovered over */
+#gameTable button:hover,
+#practiceTable button:hover {
     background-color: #dc2626;
 }
-
 /* 6. Main Content Links */
 
 /* Makes the links in my main content look
@@ -176,4 +177,59 @@ footer {
     font-size: 14px;
     padding: 20px;
     border-top: 1px solid #30483a;
+}
+
+/* 8. Header and Navigation Styling */
+
+/* Gives the header its own background and spacing */
+header {
+    background-color: #192c22;
+    padding: 24px 20px;
+    text-align: center;
+    border-bottom: 1px solid #30483a;
+}
+
+/* Styles the page title */
+header h1 {
+    color: #86efac;
+    margin: 0;
+    font-size: 32px;
+}
+
+/* Styles the subtitle underneath the title */
+header p {
+    color: #91aa9b;
+    margin: 6px 0 16px;
+}
+
+/* Organizes the navigation links horizontally */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+/* Makes navigation links look like buttons */
+nav a {
+    color: #e5e7eb;
+    background-color: #243b2e;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+/* Highlights navigation links when hovered over */
+nav a:hover {
+    background-color: #27834e;
+    color: white;
+}
+
+/* Highlights the navigation button for the current page */
+nav a.active {
+    background-color: #27834e;
+    color: white;
 }

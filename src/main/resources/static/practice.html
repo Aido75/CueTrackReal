@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="/style.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CueTrack | Practice</title>
+</head>
+
+<body>
+
+<header>
+    <h1>Practice Sessions 🎱</h1>
+    <p>Track and improve your billiards skills.</p>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/log-game.html">Log Game</a>
+        <a href="/game-history.html">Game History</a>
+        <a href="/practice.html">Log Practice</a>
+        <a href="/practice-history.html">Practice History</a>
+    </nav>
+</header>
+
+<main>
+    <!-- Practice session recording -->
+    <section>
+        <h2>Record a Practice Session</h2>
+        <p>Enter the details of your practice session.</p>
+
+        <form id="practiceForm">
+
+            <!-- Date of practice -->
+            <div>
+                <label for="date">Date:</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <!-- Location of practice -->
+            <div>
+                <label for="venue">Venue:</label>
+                <input type="text" id="venue" name="venue"
+                       maxlength="45">
+            </div>
+
+            <!-- Table size in feet -->
+            <div>
+                <label for="tableSize">Table Size (ft):</label>
+                <input type="number" id="tableSize" name="tableSize"
+                       min="0.1" max="99.9" step="0.1">
+            </div>
+
+            <!-- Cue weight in ounces -->
+            <div>
+                <label for="cueWeight">Cue Weight (oz):</label>
+                <input type="number" id="cueWeight" name="cueWeight"
+                       min="0.1" max="999.9" step="0.1">
+            </div>
+
+            <!-- Duration of practice in minutes -->
+            <div>
+                <label for="duration">Duration (minutes):</label>
+                <input type="number" id="duration" name="duration"
+                       min="1" step="1" required>
+            </div>
+
+            <!-- Primary focus of the practice session -->
+            <div>
+                <label for="focus">Practice Focus:</label>
+                <input type="text" id="focus" name="focus"
+                       maxlength="100"
+                       placeholder="Cue ball control, bank shots, etc.">
+            </div>
+
+            <!-- Number of scratches -->
+            <div>
+                <label for="scratches">Scratches:</label>
+                <input type="number" id="scratches" name="scratches"
+                       min="0" value="0" required>
+            </div>
+
+            <!-- Longest consecutive run -->
+            <div>
+                <label for="longestRun">Longest Run:</label>
+                <input type="number" id="longestRun" name="longestRun"
+                       min="0" value="0" required>
+            </div>
+
+            <!-- Additional practice notes -->
+            <div>
+                <label for="notes">Notes:</label>
+                <textarea id="notes" name="notes" rows="4"></textarea>
+            </div>
+
+            <button type="submit">Save Practice Session</button>
+
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>CueTrack - Billiards Performance Tracker</p>
+</footer>
+
+<script src="/practice.js"></script>
+
+</body>
+</html>
