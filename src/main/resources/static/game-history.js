@@ -107,6 +107,7 @@ async function loadGames() {
         addCell(row, game.notes);
 
         const actionCell = document.createElement("td");
+        actionCell.className = "action-cell";
 
         // Creates the edit button
         const editButton = document.createElement("button");

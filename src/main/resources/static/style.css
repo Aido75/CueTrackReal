@@ -153,6 +153,11 @@ tbody tr:hover {
 .delete-button:hover {
     background-color: #dc2626;
 }
+
+/* Keeps history action buttons next to each other */
+.action-cell {
+    white-space: nowrap;
+}
 /* 6. Main Content Links */
 
 /* Makes the links in my main content look
