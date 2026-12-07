@@ -135,15 +135,22 @@ tbody tr:hover {
 
 /* Makes the delete buttons red instead of green.
    We are deleting stuff after all */
-/* Styles the delete buttons in both history tables */
-#gameTable button,
-#practiceTable button {
+/* Styles the history editing buttons */
+.edit-button {
+    background-color: #27834e;
+    margin-right: 8px;
+}
+
+.edit-button:hover {
+    background-color: #329c60;
+}
+
+/* Styles the history deletion buttons */
+.delete-button {
     background-color: #b91c1c;
 }
 
-/* Highlights the delete buttons when hovered over */
-#gameTable button:hover,
-#practiceTable button:hover {
+.delete-button:hover {
     background-color: #dc2626;
 }
 /* 6. Main Content Links */
@@ -232,4 +239,47 @@ nav a:hover {
 nav a.active {
     background-color: #27834e;
     color: white;
+}
+
+/* 9. Editing Dialog Styling */
+
+/* Styles the editing modal */
+dialog {
+    background-color: #1b2b23;
+    color: #e5e7eb;
+    border: 1px solid #456351;
+    border-radius: 12px;
+    padding: 24px;
+    width: 500px;
+    max-width: 90vw;
+    max-height: 85vh;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+/* Styles the dialog heading */
+dialog h2 {
+    color: #86efac;
+    margin-top: 0;
+}
+
+/* Darkens the page behind the dialog */
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Organizes the dialog buttons */
+.dialog-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Gives cancel buttons a neutral appearance */
+.cancel-button {
+    background-color: #456351;
+}
+
+.cancel-button:hover {
+    background-color: #587864;
 }

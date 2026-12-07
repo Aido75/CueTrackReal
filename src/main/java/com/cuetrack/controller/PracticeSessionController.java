@@ -7,7 +7,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
-
+import org.springframework.transaction.annotation.Transactional;
 @RestController
 @RequestMapping("/api/practice")
 public class PracticeSessionController {
@@ -35,6 +35,36 @@ public class PracticeSessionController {
         practiceSession.setPracticeId(null);
 
         return practiceSessionRepository.save(practiceSession);
+    }
+
+    // Update an existing practice session
+    @PutMapping("/{id}")
+    @Transactional
+    public PracticeSession updatePracticeSession(
+            @PathVariable Integer id,
+            @RequestBody PracticeSession updatedSession) {
+
+        // Retrieve the existing practice session
+        PracticeSession existingSession =
+                practiceSessionRepository.findById(id)
+                        .orElseThrow(() -> new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Practice session not found."
+                        ));
+
+        // Update the existing practice session's information
+        existingSession.setDate(updatedSession.getDate());
+        existingSession.setVenue(updatedSession.getVenue());
+        existingSession.setTableSize(updatedSession.getTableSize());
+        existingSession.setCueWeight(updatedSession.getCueWeight());
+        existingSession.setDuration(updatedSession.getDuration());
+        existingSession.setFocus(updatedSession.getFocus());
+        existingSession.setScratches(updatedSession.getScratches());
+        existingSession.setLongestRun(updatedSession.getLongestRun());
+        existingSession.setNotes(updatedSession.getNotes());
+
+        // Save and return the updated practice session
+        return practiceSessionRepository.save(existingSession);
     }
 
     // Delete an existing practice session

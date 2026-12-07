@@ -71,6 +71,7 @@ async function loadPracticeSessions() {
 
         deleteButton.textContent = "Delete";
         deleteButton.type = "button";
+        deleteButton.className = "delete-button";
 
         // Confirms deletion before removing the session
         deleteButton.addEventListener("click", function() {

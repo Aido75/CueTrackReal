@@ -73,7 +73,54 @@ public class GameController {
         return toResponse(gameRepository.save(game));
     }
 
+    // Update an existing game
+    @PutMapping("/{id}")
+    @Transactional
+    public GameResponse updateGame(@PathVariable Integer id,
+                                   @RequestBody Game updatedGame) {
+
+        // Retrieve the existing game from the database
+        Game existingGame = gameRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Game not found."
+                ));
+
+        // Make sure an opponent was provided
+        if (updatedGame.getOpponent() == null ||
+                updatedGame.getOpponent().getOpponentId() == null) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "An opponent is required."
+            );
+        }
+
+        // Retrieve the selected opponent
+        Integer opponentId = updatedGame.getOpponent().getOpponentId();
+
+        Opponent opponent = opponentRepository.findById(opponentId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Opponent not found."
+                ));
+
+        // Update the existing game's information
+        existingGame.setDate(updatedGame.getDate());
+        existingGame.setOpponent(opponent);
+        existingGame.setResult(updatedGame.getResult());
+        existingGame.setVenue(updatedGame.getVenue());
+        existingGame.setTableSize(updatedGame.getTableSize());
+        existingGame.setCueWeight(updatedGame.getCueWeight());
+        existingGame.setScratches(updatedGame.getScratches());
+        existingGame.setLongestRun(updatedGame.getLongestRun());
+        existingGame.setNotes(updatedGame.getNotes());
+
+        // Save and return the updated game
+        return toResponse(gameRepository.save(existingGame));
+    }
     // Delete an existing game
+
     @DeleteMapping("/{id}")
     @Transactional
     public void deleteGame(@PathVariable Integer id) {

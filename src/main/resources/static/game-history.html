@@ -68,6 +68,96 @@
             </tbody>
         </table>
     </section>
+    <!-- Dialog for editing an existing game -->
+    <dialog id="editGameDialog">
+
+        <h2>Edit Game</h2>
+        <p>Modify the details of your recorded game.</p>
+
+        <form id="editGameForm">
+
+            <!-- Stores the ID of the game being edited -->
+            <input type="hidden" id="editGameId">
+
+            <!-- Date of game -->
+            <div>
+                <label for="editDate">Date:</label>
+                <input type="date" id="editDate" required>
+            </div>
+
+            <!-- Opponent selection -->
+            <div>
+                <label for="editOpponent">Opponent:</label>
+                <select id="editOpponent" required>
+                    <option value="">Select an opponent</option>
+                </select>
+            </div>
+
+            <!-- Game result -->
+            <div>
+                <label for="editResult">Result:</label>
+                <select id="editResult" required>
+                    <option value="Win">Win</option>
+                    <option value="Loss">Loss</option>
+                </select>
+            </div>
+
+            <!-- Game venue -->
+            <div>
+                <label for="editVenue">Venue:</label>
+                <input type="text" id="editVenue"
+                       maxlength="45">
+            </div>
+
+            <!-- Table size -->
+            <div>
+                <label for="editTableSize">Table Size (ft):</label>
+                <input type="number" id="editTableSize"
+                       min="0.1" max="99.9" step="0.1">
+            </div>
+
+            <!-- Cue weight -->
+            <div>
+                <label for="editCueWeight">Cue Weight (oz):</label>
+                <input type="number" id="editCueWeight"
+                       min="0.1" max="999.9" step="0.1">
+            </div>
+
+            <!-- Number of scratches -->
+            <div>
+                <label for="editScratches">Scratches:</label>
+                <input type="number" id="editScratches"
+                       min="0" step="1" required>
+            </div>
+
+            <!-- Longest consecutive run -->
+            <div>
+                <label for="editLongestRun">Longest Run:</label>
+                <input type="number" id="editLongestRun"
+                       min="0" step="1" required>
+            </div>
+
+            <!-- Game notes -->
+            <div>
+                <label for="editNotes">Notes:</label>
+                <textarea id="editNotes" rows="4"></textarea>
+            </div>
+
+            <!-- Dialog action buttons -->
+            <div class="dialog-actions">
+
+                <button type="submit">Save Changes</button>
+
+                <button type="button" id="cancelEditGame"
+                        class="cancel-button">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
 </main>
 
 <!-- footer-->
