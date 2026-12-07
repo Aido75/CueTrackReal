@@ -288,3 +288,50 @@ dialog::backdrop {
 .cancel-button:hover {
     background-color: #587864;
 }
+
+/* 10. Performance Statistics Styling */
+
+/* Organizes statistics into three equal columns */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* Adjusts the statistics grid for smaller screens */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Stacks statistics on mobile devices */
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Gives each statistic its own card */
+.stat-card {
+    background-color: #101b16;
+    border: 1px solid #30483a;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Styles the statistic labels */
+.stat-card h3 {
+    color: #91aa9b;
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+/* Highlights the calculated statistical values */
+.stat-card p {
+    color: #86efac;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0;
+}

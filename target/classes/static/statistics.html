@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Link to CSS stylesheet -->
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- Device scaling -->
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CueTrack | Statistics</title>
+
+</head>
+
+<body>
+
+<!-- Page header -->
+<header>
+    <h1>Performance Statistics 🎱</h1>
+    <p>Analyze your competitive billiards performance.</p>
+
+    <!-- Navigation links to all pages -->
+    <nav>
+        <a href="/">Home</a>
+        <a href="/log-game.html">Log Game</a>
+        <a href="/game-history.html">Game History</a>
+        <a href="/statistics.html">Statistics</a>
+        <a href="/practice.html">Log Practice</a>
+        <a href="/practice-history.html">Practice History</a>
+    </nav>
+</header>
+
+<!-- Main page content -->
+<main>
+
+    <!-- Overall game performance -->
+    <section>
+
+        <h2>Overall Game Performance</h2>
+        <p>Statistics calculated from all of your recorded games.</p>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Games</h3>
+                <p id="totalGames">—</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Win Rate</h3>
+                <p id="winRate">—</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Wins</h3>
+                <p id="totalWins">—</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Losses</h3>
+                <p id="totalLosses">—</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Average Scratches</h3>
+                <p id="averageScratches">—</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Longest Run</h3>
+                <p id="longestRun">—</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Overall practice performance -->
+    <section>
+
+        <h2>Overall Practice Performance</h2>
+        <p>Statistics calculated from all of your recorded practice sessions.</p>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Sessions</h3>
+                <p id="totalSessions">—</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Practice Time</h3>
+                <p id="totalPracticeTime">—</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Average Session Duration</h3>
+                <p id="averageDuration">—</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Scratches</h3>
+                <p id="practiceTotalScratches">—</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Average Scratches</h3>
+                <p id="practiceAverageScratches">—</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Longest Run</h3>
+                <p id="practiceLongestRun">—</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+    <p>CueTrack - Billiards Performance Tracker</p>
+</footer>
+
+<!-- Loads performance statistics -->
+<script src="/statistics.js"></script>
+
+</body>
+
+</html>
