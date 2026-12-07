@@ -66,7 +66,93 @@
 
         </table>
     </section>
+    <!-- Dialog for editing an existing practice session -->
+    <dialog id="editPracticeDialog">
 
+        <h2>Edit Practice Session</h2>
+        <p>Modify the details of your recorded practice session.</p>
+
+        <form id="editPracticeForm">
+
+            <!-- Stores the ID of the session being edited -->
+            <input type="hidden" id="editPracticeId">
+
+            <!-- Date of practice -->
+            <div>
+                <label for="editDate">Date:</label>
+                <input type="date" id="editDate" required>
+            </div>
+
+            <!-- Location of practice -->
+            <div>
+                <label for="editVenue">Venue:</label>
+                <input type="text" id="editVenue"
+                       maxlength="45">
+            </div>
+
+            <!-- Table size -->
+            <div>
+                <label for="editTableSize">Table Size (ft):</label>
+                <input type="number" id="editTableSize"
+                       min="0.1" max="99.9" step="0.1">
+            </div>
+
+            <!-- Cue weight -->
+            <div>
+                <label for="editCueWeight">Cue Weight (oz):</label>
+                <input type="number" id="editCueWeight"
+                       min="0.1" max="999.9" step="0.1">
+            </div>
+
+            <!-- Duration of practice -->
+            <div>
+                <label for="editDuration">Duration (minutes):</label>
+                <input type="number" id="editDuration"
+                       min="1" step="1" required>
+            </div>
+
+            <!-- Primary practice focus -->
+            <div>
+                <label for="editFocus">Practice Focus:</label>
+                <input type="text" id="editFocus"
+                       maxlength="100">
+            </div>
+
+            <!-- Number of scratches -->
+            <div>
+                <label for="editScratches">Scratches:</label>
+                <input type="number" id="editScratches"
+                       min="0" step="1" required>
+            </div>
+
+            <!-- Longest consecutive run -->
+            <div>
+                <label for="editLongestRun">Longest Run:</label>
+                <input type="number" id="editLongestRun"
+                       min="0" step="1" required>
+            </div>
+
+            <!-- Practice notes -->
+            <div>
+                <label for="editNotes">Notes:</label>
+                <textarea id="editNotes" rows="4"></textarea>
+            </div>
+
+            <!-- Dialog action buttons -->
+            <div class="dialog-actions">
+
+                <button type="submit">Save Changes</button>
+
+                <button type="button" id="cancelEditPractice"
+                        class="cancel-button">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
 </main>
 
 <!-- Footer -->
@@ -75,7 +161,7 @@
 </footer>
 
 <!-- Loads JavaScript for displaying and deleting sessions -->
-<script src="/practice-history.js"></script>
+<script src="/practice-history.js?v=2"></script>
 
 </body>
 </html>

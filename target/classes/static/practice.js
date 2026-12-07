@@ -1,3 +1,4 @@
+
 // Locates the practice recording form
 const practiceForm = document.getElementById("practiceForm");
 
