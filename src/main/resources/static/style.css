@@ -356,3 +356,9 @@ dialog::backdrop {
         grid-template-columns: 1fr;
     }
 }
+
+/* Displays four statistics in a single row */
+.dashboard-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 16px;
+}
