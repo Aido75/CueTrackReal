@@ -335,3 +335,24 @@ dialog::backdrop {
     font-weight: bold;
     margin: 0;
 }
+
+/* 11. Homepage Dashboard Styling */
+
+/* Displays four statistics in a single row */
+.dashboard-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Adjusts the dashboard for smaller screens */
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Stacks dashboard cards on mobile devices */
+@media (max-width: 480px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
