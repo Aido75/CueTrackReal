@@ -1,4 +1,3 @@
-
 // Retrieves existing opponents from the backend
 async function loadOpponents() {
 
@@ -21,6 +20,7 @@ async function loadOpponents() {
         const option = document.createElement("option");
 
         // Assigns the opponent ID and Name
+        // the name is displayed to the user, but the ID is what actually identifies the opponent.
         option.value = opponent.opponentId;
         option.textContent = opponent.name;
 
@@ -39,6 +39,7 @@ const addOpponentButton = document.getElementById("addOpponentButton");
 addOpponentButton.addEventListener("click", async function() {
 
     // prompts the user to enter the opponents name
+    // this lets me add an opponent without leaving the game recording page.
     const name = prompt("Enter opponent name:");
 
     // stops if the user presses cancel or enters a
@@ -50,10 +51,12 @@ addOpponentButton.addEventListener("click", async function() {
     // sends a POST request to create a new opponent
     const response = await fetch("/api/opponents", {
         method: "POST",
+        // lets the backend know the request body is JSON data.
         headers: {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
+            // removes extra spaces from the beginning and end of the name before saving it.
             name: name.trim()
         })
     });
@@ -74,6 +77,7 @@ addOpponentButton.addEventListener("click", async function() {
     const option = document.createElement("option");
 
     // assigns the new opponent ID and name
+    // uses the ID returned by the backend after the new opponent was saved.
     option.value = newOpponent.opponentId;
     option.textContent = newOpponent.name;
 
@@ -91,6 +95,8 @@ const gameForm = document.getElementById("gameForm");
 gameForm.addEventListener("submit", async function(event) {
 
     // prevents the browser's default submission
+    // keeps the browser from submitting the form normally and reloading the page.
+    // this lets me handle the submission with fetch instead.
     event.preventDefault();
 
     // constructs a game object using the forms input values
@@ -99,6 +105,7 @@ gameForm.addEventListener("submit", async function(event) {
 
         // associate the game with the selected opponent by ID
         opponent: {
+            // the dropdown value is a string, so turn it into a number for the Java model.
             opponentId: Number(document.getElementById("opponent").value)
         },
 
@@ -106,6 +113,8 @@ gameForm.addEventListener("submit", async function(event) {
         venue: document.getElementById("venue").value,
 
         // retrieve the optinal values or assign them as null
+        // empty numeric inputs give NaN. send null for these optional values instead.
+        // zero is not a valid table size or cue weight in my form.
         tableSize: document.getElementById("tableSize").valueAsNumber || null,
         cueWeight: document.getElementById("cueWeight").valueAsNumber || null,
 
@@ -122,6 +131,7 @@ gameForm.addEventListener("submit", async function(event) {
         method: "POST",
 
         // speficies that the game request contains JSON data
+        // lets the backend know the request body is JSON data.
         headers: {
             "Content-Type": "application/json"
         },
