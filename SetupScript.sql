@@ -1,4 +1,3 @@
-
 -- CueTrack Database Setup
 CREATE DATABASE IF NOT EXISTS CueTrack;
 USE CueTrack;
@@ -7,6 +6,9 @@ USE CueTrack;
 CREATE TABLE IF NOT EXISTS opponents (
     opponent_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(45) NOT NULL,
+
+    CONSTRAINT uq_opponent_name
+        UNIQUE (name),
 
     CONSTRAINT chk_opponent_name
         CHECK (
