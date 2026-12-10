@@ -61,7 +61,16 @@ addOpponentButton.addEventListener("click", async function() {
         })
     });
 
-    // shoots out an error if the request failed
+// checks if the opponent's name is already in the database.
+// Java sends back a 409 status code if the name isn't unique.
+    if (response.status === 409) {
+
+        alert("An opponent with this name already exists. " +
+            "Please use a last name, initial, or nickname.");
+        return;
+    }
+
+// shoots out an error if the request failed for another reason
     if (!response.ok) {
         alert("Unable to add opponent.");
         return;

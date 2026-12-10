@@ -1,10 +1,17 @@
-// Formats decimal statistics for display
+
+// Formats decimal statistics for display.
+// allows me to reuse the same formatting function
+// for percentages, averages, and practice durations.
 function formatDecimal(value, suffix = "") {
 
+    // if the backend returns null or undefined,
+    // display a dash instead of trying to format nothing.
     if (value == null) {
         return "—";
     }
 
+    // rounds the number to one decimal place and converts it
+    // into a string. the optional suffix adds things like % or hrs.
     return value.toFixed(1) + suffix;
 }
 
@@ -14,9 +21,12 @@ async function loadGameStatistics() {
     try {
 
         // Retrieves calculated statistics from the backend
+        // all of the actual statistical calculations are handled
+        // by my StatisticsService on the Java side.
         const response = await fetch("/api/statistics/games");
 
         // Checks whether the request was successful
+        // throws an error so we don't try to display invalid data.
         if (!response.ok) {
             throw new Error("Unable to load game statistics.");
         }
@@ -25,9 +35,13 @@ async function loadGameStatistics() {
         const stats = await response.json();
 
         // Displays the calculated statistics
+        // locates each statistic by its ID in my HTML
+        // and replaces the placeholder with the actual value.
         document.getElementById("totalGames").textContent =
             stats.totalGames;
 
+        // formats the win rate with a percentage sign.
+        // the backend already calculates it as a percentage.
         document.getElementById("winRate").textContent =
             formatDecimal(stats.winRate, "%");
 
@@ -37,14 +51,20 @@ async function loadGameStatistics() {
         document.getElementById("totalLosses").textContent =
             stats.losses;
 
+        // uses my formatting function to keep the average
+        // from having a ridiculous number of decimal places.
         document.getElementById("averageScratches").textContent =
             formatDecimal(stats.averageScratches);
 
+        // uses a ternary operator to check if any games exist.
+        // if they do, display the longest run. otherwise show a dash.
         document.getElementById("longestRun").textContent =
             stats.totalGames > 0 ? stats.longestRun : "—";
 
     } catch (error) {
 
+        // logs the error in the browser console if something
+        // goes wrong while retrieving or displaying the statistics.
         console.error("Unable to load game statistics.", error);
     }
 }
@@ -55,6 +75,7 @@ async function loadPracticeStatistics() {
     try {
 
         // Retrieves calculated statistics from the backend
+        // same idea as the game statistics, but for practice sessions.
         const response = await fetch("/api/statistics/practice");
 
         // Checks whether the request was successful
@@ -69,9 +90,13 @@ async function loadPracticeStatistics() {
         document.getElementById("totalSessions").textContent =
             stats.totalSessions;
 
+        // my practice durations are stored in minutes.
+        // divides the total by 60 to display it in hours instead.
         document.getElementById("totalPracticeTime").textContent =
             formatDecimal(stats.totalDuration / 60, " hrs");
 
+        // keeps the average session duration in minutes
+        // since individual sessions are usually much shorter.
         document.getElementById("averageDuration").textContent =
             formatDecimal(stats.averageDuration, " min");
 
@@ -81,15 +106,21 @@ async function loadPracticeStatistics() {
         document.getElementById("practiceAverageScratches").textContent =
             formatDecimal(stats.averageScratches);
 
+        // same ternary operator as before, but checks
+        // whether the user has recorded any practice sessions.
         document.getElementById("practiceLongestRun").textContent =
             stats.totalSessions > 0 ? stats.longestRun : "—";
 
     } catch (error) {
 
+        // gives me some information in the console
+        // if the practice statistics fail to load.
         console.error("Unable to load practice statistics.", error);
     }
 }
 
 // Loads statistics when the page opens
+// calls both functions so the user can see their game
+// and practice statistics without having to press anything.
 loadGameStatistics();
 loadPracticeStatistics();
