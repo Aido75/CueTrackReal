@@ -182,13 +182,16 @@ async function loadScratchesChart() {
         // creates two arrays for my graph.
         const dates = [];
         const scratches = [];
+        const longestRuns = [];
 
-        // retrieves the date and scratches from each game.
+        // retrieves the date, scratches, and longest run from each game.
         for (let i = 0; i < games.length; i++) {
 
             dates.push(games[i].date);
             scratches.push(games[i].scratches);
+            longestRuns.push(games[i].longestRun);
         }
+
         // locates the canvas for my scratches graph.
         const canvas = document.getElementById("scratchesChart");
 
@@ -235,6 +238,52 @@ async function loadScratchesChart() {
             }
         });
 
+        // locates the canvas for my longest run graph.
+        const longestRunCanvas = document.getElementById("longestRunChart");
+
+        // creates a line graph showing my longest run in each game.
+        new Chart(longestRunCanvas, {
+
+            type: "line",
+
+            data: {
+                labels: dates,
+
+                datasets: [{
+                    label: "Longest Run",
+                    data: longestRuns,
+                    borderColor: "#38bdf8",
+                    backgroundColor: "#38bdf8",
+                    tension: 0,
+                    pointRadius: 4
+                }]
+            },
+
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1,
+                            color: "#e5e7eb"
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: "#e5e7eb"
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "#e5e7eb"
+                        }
+                    }
+                }
+            }
+        });
+
     } catch (error) {
         console.error("Unable to load scratches chart.", error);
     }
@@ -243,9 +292,10 @@ async function loadScratchesChart() {
 // locates my metric dropdown in the HTML.
 const metricSelect = document.getElementById("metricSelect");
 
-// locates both of my graph sections.
+// locates all of my graph containers.
 const winLossSection = document.getElementById("winLossSection");
 const scratchesSection = document.getElementById("scratchesSection");
+const longestRunSection = document.getElementById("longestRunSection");
 
 // detects when the user selects a different metric.
 metricSelect.addEventListener("change", function() {
@@ -253,9 +303,10 @@ metricSelect.addEventListener("change", function() {
     // retrieves the currently selected metric.
     const selectedMetric = metricSelect.value;
 
-    // hides both graphs before displaying the selected one.
+    // hides all graphs before displaying the selected one.
     winLossSection.hidden = true;
     scratchesSection.hidden = true;
+    longestRunSection.hidden = true;
 
     // displays the graph that the user selected.
     if (selectedMetric === "winLoss") {
@@ -265,9 +316,12 @@ metricSelect.addEventListener("change", function() {
     } else if (selectedMetric === "scratches") {
 
         scratchesSection.hidden = false;
+
+    } else if (selectedMetric === "longestRun") {
+
+        longestRunSection.hidden = false;
     }
 });
-
 // Loads statistics when the page opens
 // calls both functions so the user can see their game
 // and practice statistics without having to press anything.
