@@ -61,6 +61,35 @@ async function loadGameStatistics() {
         document.getElementById("longestRun").textContent =
             stats.totalGames > 0 ? stats.longestRun : "—";
 
+        // locates the canvas that I created in my HTML.
+        const canvas = document.getElementById("winLossChart");
+
+        // creates a doughnut chart using my recorded wins and losses.
+        new Chart(canvas, {
+
+            type: "doughnut",
+
+            data: {
+                labels: ["Wins", "Losses"],
+
+                datasets: [{
+                    data: [stats.wins, stats.losses],
+                    backgroundColor: ["#22c55e", "#ef4444"],
+                    borderWidth: 0
+                }]
+            },
+
+            options: {
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "#e5e7eb"
+                        }
+                    }
+                }
+            }
+        });
+
     } catch (error) {
 
         // logs the error in the browser console if something

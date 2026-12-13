@@ -6,6 +6,9 @@
     <!-- Link to CSS stylesheet -->
     <link rel="stylesheet" href="/style.css">
 
+    <!-- Imports the Chart.js library for statistical graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <!-- Device scaling -->
     <meta charset="UTF-8">
     <meta name="viewport"
@@ -79,6 +82,18 @@
     </section>
 
     <!-- Overall practice performance -->
+
+    <!-- Displays a graph of recorded wins and losses -->
+    <section>
+
+        <h2>Win/Loss Distribution</h2>
+
+        <div style="max-width: 350px; margin: auto;">
+            <canvas id="winLossChart"></canvas>
+        </div>
+
+    </section>
+
     <section>
 
         <h2>Overall Practice Performance</h2>

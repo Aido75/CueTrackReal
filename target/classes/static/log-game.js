@@ -61,14 +61,10 @@ addOpponentButton.addEventListener("click", async function() {
         })
     });
 
-    console.log("Opponent response status:", response.status);
-
-
 // checks if the opponent's name is already in the database.
 // Java sends back a 409 status code if the name isn't unique.
     if (response.status === 409) {
-        console.log("CUSTOM DUPLICATE HANDLER REACHED");
-        
+
         alert("An opponent with this name already exists. " +
             "Please use a last name, initial, or nickname.");
         return;
