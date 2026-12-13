@@ -83,28 +83,49 @@
 
     <!-- Overall practice performance -->
 
-    <!-- Displays a graph of recorded wins and losses -->
+    <!-- Allows the user to view different performance graphs -->
     <section>
 
-        <h2>Win/Loss Distribution</h2>
+        <h2>Performance Graphs</h2>
 
-        <div style="max-width: 350px; margin: auto;">
-            <canvas id="winLossChart"></canvas>
+        <!-- Metric selection dropdown -->
+        <label for="metricSelect">View Metric</label>
+
+        <select id="metricSelect">
+
+            <option value="winLoss">
+                Win/Loss Distribution
+            </option>
+
+            <option value="scratches">
+                Scratches Over Time
+            </option>
+
+        </select>
+
+        <!-- Win/Loss graph -->
+        <div id="winLossSection">
+
+            <h3>Win/Loss Distribution</h3>
+
+            <div style="max-width: 350px; margin: auto;">
+                <canvas id="winLossChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- Scratches graph -->
+        <div id="scratchesSection" hidden>
+
+            <h3>Scratches Over Time</h3>
+
+            <div style="max-width: 700px; margin: auto;">
+                <canvas id="scratchesChart"></canvas>
+            </div>
+
         </div>
 
     </section>
-
-    <!-- Displays recorded scratches over time -->
-    <section>
-
-        <h2>Scratches Over Time</h2>
-
-        <div style="max-width: 700px; margin: auto;">
-            <canvas id="scratchesChart"></canvas>
-        </div>
-
-    </section>
-
     <section>
 
         <h2>Overall Practice Performance</h2>

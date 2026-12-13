@@ -64,13 +64,24 @@ async function loadGameStatistics() {
         // locates the canvas that I created in my HTML.
         const canvas = document.getElementById("winLossChart");
 
+        // retrieves the win percentage from my backend.
+        const winPercentage = stats.winRate ?? 0;
+
+        // calculates the loss percentage if games exist.
+        const lossPercentage = stats.totalGames > 0
+            ? 100 - winPercentage : 0;
+
         // creates a doughnut chart using my recorded wins and losses.
         new Chart(canvas, {
 
             type: "doughnut",
 
             data: {
-                labels: ["Wins", "Losses"],
+                // displays the percentage alongside each result.
+                labels: [
+                    "Wins (" + winPercentage.toFixed(1) + "%)",
+                    "Losses (" + lossPercentage.toFixed(1) + "%)"
+                ],
 
                 datasets: [{
                     data: [stats.wins, stats.losses],
@@ -228,6 +239,34 @@ async function loadScratchesChart() {
         console.error("Unable to load scratches chart.", error);
     }
 }
+
+// locates my metric dropdown in the HTML.
+const metricSelect = document.getElementById("metricSelect");
+
+// locates both of my graph sections.
+const winLossSection = document.getElementById("winLossSection");
+const scratchesSection = document.getElementById("scratchesSection");
+
+// detects when the user selects a different metric.
+metricSelect.addEventListener("change", function() {
+
+    // retrieves the currently selected metric.
+    const selectedMetric = metricSelect.value;
+
+    // hides both graphs before displaying the selected one.
+    winLossSection.hidden = true;
+    scratchesSection.hidden = true;
+
+    // displays the graph that the user selected.
+    if (selectedMetric === "winLoss") {
+
+        winLossSection.hidden = false;
+
+    } else if (selectedMetric === "scratches") {
+
+        scratchesSection.hidden = false;
+    }
+});
 
 // Loads statistics when the page opens
 // calls both functions so the user can see their game
