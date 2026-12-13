@@ -64,10 +64,8 @@ async function loadGameStatistics() {
         // locates the canvas that I created in my HTML.
         const canvas = document.getElementById("winLossChart");
 
-        // retrieves the win percentage from my backend.
+        // retrieves the win percentage and calculates the loss percentage.
         const winPercentage = stats.winRate ?? 0;
-
-        // calculates the loss percentage if games exist.
         const lossPercentage = stats.totalGames > 0
             ? 100 - winPercentage : 0;
 
@@ -77,7 +75,6 @@ async function loadGameStatistics() {
             type: "doughnut",
 
             data: {
-                // displays the percentage alongside each result.
                 labels: [
                     "Wins (" + winPercentage.toFixed(1) + "%)",
                     "Losses (" + lossPercentage.toFixed(1) + "%)"
@@ -159,7 +156,7 @@ async function loadPracticeStatistics() {
     }
 }
 
-// Retrieves individual games for my scratches graph.
+// Retrieves individual games for my performance graphs.
 async function loadScratchesChart() {
 
     try {
@@ -179,24 +176,35 @@ async function loadScratchesChart() {
             a.date.localeCompare(b.date) || a.gameId - b.gameId
         );
 
-        // creates two arrays for my graph.
+        // creates arrays for my three game history graphs.
         const dates = [];
         const scratches = [];
         const longestRuns = [];
+        const winRates = [];
 
-        // retrieves the date, scratches, and longest run from each game.
+        let wins = 0;
+
+        // retrieves information from each game in chronological order.
         for (let i = 0; i < games.length; i++) {
 
             dates.push(games[i].date);
             scratches.push(games[i].scratches);
             longestRuns.push(games[i].longestRun);
+
+            // keeps track of how many games the player has won so far.
+            if (games[i].result === "Win") {
+                wins++;
+            }
+
+            // i starts at zero, so i + 1 is the number of games played.
+            // divides wins by games played and converts it to a percentage.
+            winRates.push((wins / (i + 1)) * 100);
         }
 
-        // locates the canvas for my scratches graph.
-        const canvas = document.getElementById("scratchesChart");
+        // creates my scratches graph.
+        const scratchesCanvas = document.getElementById("scratchesChart");
 
-        // creates a line graph using my recorded game data.
-        new Chart(canvas, {
+        new Chart(scratchesCanvas, {
 
             type: "line",
 
@@ -238,10 +246,9 @@ async function loadScratchesChart() {
             }
         });
 
-        // locates the canvas for my longest run graph.
+        // creates my longest run graph.
         const longestRunCanvas = document.getElementById("longestRunChart");
 
-        // creates a line graph showing my longest run in each game.
         new Chart(longestRunCanvas, {
 
             type: "line",
@@ -284,31 +291,169 @@ async function loadScratchesChart() {
             }
         });
 
+        // creates my win rate graph.
+        const winRateCanvas = document.getElementById("winRateChart");
+
+        new Chart(winRateCanvas, {
+
+            type: "line",
+
+            data: {
+                labels: dates,
+
+                datasets: [{
+                    label: "Win Rate",
+                    data: winRates,
+                    borderColor: "#facc15",
+                    backgroundColor: "#facc15",
+                    tension: 0,
+                    pointRadius: 4
+                }]
+            },
+
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+
+                        ticks: {
+                            stepSize: 20,
+                            color: "#e5e7eb",
+
+                            callback: function(value) {
+                                return value + "%";
+                            }
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: "#e5e7eb"
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "#e5e7eb"
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return "Win Rate: " +
+                                    context.parsed.y.toFixed(1) + "%";
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
     } catch (error) {
-        console.error("Unable to load scratches chart.", error);
+
+        console.error("Unable to load game graphs.", error);
     }
 }
 
-// locates my metric dropdown in the HTML.
-const metricSelect = document.getElementById("metricSelect");
+// Retrieves individual practice sessions for my duration graph.
+async function loadPracticeDurationChart() {
 
-// locates all of my graph containers.
+    try {
+
+        const response = await fetch("/api/practice");
+
+        if (!response.ok) {
+            throw new Error("Unable to load practice data.");
+        }
+
+        const sessions = await response.json();
+
+        // sorts my practice sessions from oldest to newest.
+        sessions.sort((a, b) =>
+            a.date.localeCompare(b.date) || a.practiceId - b.practiceId
+        );
+
+        const dates = [];
+        const durations = [];
+
+        // retrieves the date and duration in minutes from each session.
+        for (let i = 0; i < sessions.length; i++) {
+
+            dates.push(sessions[i].date);
+            durations.push(sessions[i].duration);
+        }
+
+        // creates my practice duration (min) graph.
+        const practiceDurationCanvas =
+            document.getElementById("practiceDurationChart");
+
+        new Chart(practiceDurationCanvas, {
+
+            type: "bar",
+
+            data: {
+                labels: dates,
+
+                datasets: [{
+                    label: "Practice Duration (min)",
+                    data: durations,
+                    borderColor: "#a78bfa",
+                    backgroundColor: "#a78bfa"
+                }]
+            },
+
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0,
+                            color: "#e5e7eb"
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: "#e5e7eb"
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "#e5e7eb"
+                        }
+                    }
+                }
+            }
+        });
+
+    } catch (error) {
+
+        console.error("Unable to load practice duration graph.", error);
+    }
+}
+
+// locates my metric dropdown and all of my graph containers.
+const metricSelect = document.getElementById("metricSelect");
 const winLossSection = document.getElementById("winLossSection");
 const scratchesSection = document.getElementById("scratchesSection");
 const longestRunSection = document.getElementById("longestRunSection");
+const winRateSection = document.getElementById("winRateSection");
+const practiceDurationSection = document.getElementById("practiceDurationSection");
 
-// detects when the user selects a different metric.
-metricSelect.addEventListener("change", function() {
+// displays the graph that the user selected.
+function displaySelectedMetric() {
 
-    // retrieves the currently selected metric.
     const selectedMetric = metricSelect.value;
 
     // hides all graphs before displaying the selected one.
     winLossSection.hidden = true;
     scratchesSection.hidden = true;
     longestRunSection.hidden = true;
+    winRateSection.hidden = true;
+    practiceDurationSection.hidden = true;
 
-    // displays the graph that the user selected.
     if (selectedMetric === "winLoss") {
 
         winLossSection.hidden = false;
@@ -320,11 +465,35 @@ metricSelect.addEventListener("change", function() {
     } else if (selectedMetric === "longestRun") {
 
         longestRunSection.hidden = false;
+
+    } else if (selectedMetric === "winRate") {
+
+        winRateSection.hidden = false;
+
+    } else if (selectedMetric === "practiceDuration") {
+
+        practiceDurationSection.hidden = false;
     }
-});
-// Loads statistics when the page opens
-// calls both functions so the user can see their game
-// and practice statistics without having to press anything.
+
+    // resizes the selected chart now that its container is visible.
+    // checks that the chart has finished loading first.
+    if (typeof Chart !== "undefined") {
+
+        const selectedChart = Chart.getChart(selectedMetric + "Chart");
+
+        if (selectedChart) {
+            selectedChart.resize();
+        }
+    }
+}
+
+// detects when the user selects a different metric.
+metricSelect.addEventListener("change", displaySelectedMetric);
+
+displaySelectedMetric();
+
+// loads all statistics and graphs when the page opens.
 loadGameStatistics();
 loadPracticeStatistics();
 loadScratchesChart();
+loadPracticeDurationChart();

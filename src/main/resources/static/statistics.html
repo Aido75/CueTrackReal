@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -81,8 +82,6 @@
 
     </section>
 
-    <!-- Overall practice performance -->
-
     <!-- Allows the user to view different performance graphs -->
     <section>
 
@@ -92,55 +91,61 @@
         <label for="metricSelect">View Metric</label>
 
         <select id="metricSelect">
-
-            <option value="winLoss">
-                Win/Loss Distribution
-            </option>
-
-            <option value="scratches">
-                Scratches Over Time
-            </option>
-
-            <option value="longestRun">
-                Longest Run Over Time
-            </option>
-
+            <option value="winLoss">Win/Loss Distribution</option>
+            <option value="scratches">Scratches Over Time</option>
+            <option value="longestRun">Longest Run Over Time</option>
+            <option value="winRate">Win Rate Over Time</option>
+            <option value="practiceDuration">Practice Duration Over Time</option>
         </select>
 
-        <!-- Win/Loss graph -->
+        <!-- Win/Loss Distribution graph -->
         <div id="winLossSection">
-
             <h3>Win/Loss Distribution</h3>
 
             <div style="max-width: 350px; margin: auto;">
                 <canvas id="winLossChart"></canvas>
             </div>
-
         </div>
 
-        <!-- Scratches graph -->
+        <!-- Scratches Over Time graph -->
         <div id="scratchesSection" hidden>
-
             <h3>Scratches Over Time</h3>
 
             <div style="max-width: 700px; margin: auto;">
                 <canvas id="scratchesChart"></canvas>
             </div>
-
         </div>
 
-        <!-- Longest run graph -->
+        <!-- Longest Run Over Time graph -->
         <div id="longestRunSection" hidden>
-
             <h3>Longest Run Over Time</h3>
 
             <div style="max-width: 700px; margin: auto;">
                 <canvas id="longestRunChart"></canvas>
             </div>
+        </div>
 
+        <!-- Win Rate Over Time graph -->
+        <div id="winRateSection" hidden>
+            <h3>Win Rate Over Time</h3>
+
+            <div style="max-width: 700px; margin: auto;">
+                <canvas id="winRateChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Practice Duration Over Time graph -->
+        <div id="practiceDurationSection" hidden>
+            <h3>Practice Duration Over Time</h3>
+
+            <div style="max-width: 700px; margin: auto;">
+                <canvas id="practiceDurationChart"></canvas>
+            </div>
         </div>
 
     </section>
+
+    <!-- Overall practice performance -->
     <section>
 
         <h2>Overall Practice Performance</h2>
