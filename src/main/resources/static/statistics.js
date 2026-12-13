@@ -148,8 +148,90 @@ async function loadPracticeStatistics() {
     }
 }
 
+// Retrieves individual games for my scratches graph.
+async function loadScratchesChart() {
+
+    try {
+
+        // retrieves all recorded games from the backend.
+        const response = await fetch("/api/games");
+
+        if (!response.ok) {
+            throw new Error("Unable to load game data.");
+        }
+
+        const games = await response.json();
+
+        // sorts games from oldest to newest.
+        // uses the game ID to order games played on the same date.
+        games.sort((a, b) =>
+            a.date.localeCompare(b.date) || a.gameId - b.gameId
+        );
+
+        // creates two arrays for my graph.
+        const dates = [];
+        const scratches = [];
+
+        // retrieves the date and scratches from each game.
+        for (let i = 0; i < games.length; i++) {
+
+            dates.push(games[i].date);
+            scratches.push(games[i].scratches);
+        }
+        // locates the canvas for my scratches graph.
+        const canvas = document.getElementById("scratchesChart");
+
+        // creates a line graph using my recorded game data.
+        new Chart(canvas, {
+
+            type: "line",
+
+            data: {
+                labels: dates,
+
+                datasets: [{
+                    label: "Scratches",
+                    data: scratches,
+                    borderColor: "#22c55e",
+                    backgroundColor: "#22c55e",
+                    tension: 0,
+                    pointRadius: 4
+                }]
+            },
+
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1,
+                            color: "#e5e7eb"
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: "#e5e7eb"
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "#e5e7eb"
+                        }
+                    }
+                }
+            }
+        });
+
+    } catch (error) {
+        console.error("Unable to load scratches chart.", error);
+    }
+}
+
 // Loads statistics when the page opens
 // calls both functions so the user can see their game
 // and practice statistics without having to press anything.
 loadGameStatistics();
 loadPracticeStatistics();
+loadScratchesChart();
