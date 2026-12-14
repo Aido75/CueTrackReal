@@ -96,8 +96,11 @@
                 <span class="pocket-label">Game History</span>
             </a>
 
-            <!-- Decorative pocket with no navigation -->
-            <div class="pool-pocket bottom-middle"></div>
+            <!-- Secret pocket for my Donkey Kong easter egg -->
+            <button type="button"
+                    class="pool-pocket bottom-middle"
+                    id="secretPocket"
+                    aria-label="Mystery pocket"></button>
 
             <a href="/practice-history.html" class="pool-pocket bottom-right">
                 <span class="pocket-label">Practice History</span>
@@ -164,6 +167,24 @@
 <footer>
     <p>CueTrack - Billiards Performance Tracker</p>
 </footer>
+
+
+<!-- Secret Donkey Kong encounter -->
+<dialog id="kongDialog">
+
+    <h2>DONKEY KONG!</h2>
+
+    <img src="/images/Donkey_Kong_SSB4.png"
+         alt="Donkey Kong">
+
+    <button id="closeKong">Return to CueTrack</button>
+
+</dialog>
+
+<!-- Sound effect for my Donkey Kong easter egg -->
+<audio id="kongSound"
+       src="/audio/monkey.mp3"
+       preload="auto"></audio>
 
 <!-- Loads the homepage performance overview -->
 <script src="/dashboard.js"></script>

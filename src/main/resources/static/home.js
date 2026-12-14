@@ -271,3 +271,92 @@ function resetTable() {
 // Unlike the load event, pageshow also runs when
 // the browser restores a page using the back button.
 window.addEventListener("pageshow", resetTable);
+
+
+// Donkey Kong Easter Egg
+
+// Retrieves the elements associated with my secret pocket.
+const secretPocket = document.getElementById("secretPocket");
+const kongDialog = document.getElementById("kongDialog");
+const closeKong = document.getElementById("closeKong");
+const kongSound = document.getElementById("kongSound");
+
+
+// Performs a normal billiards shot into my secret pocket.
+// Instead of navigating to another webpage,
+// the user is greeted by Donkey Kong.
+async function shootSecretPocket() {
+
+    // Prevents multiple shots from taking place at once.
+    if (shotInProgress) {
+        return;
+    }
+
+    shotInProgress = true;
+
+    // Retrieves the position of my secret pocket.
+    const pocketRect = secretPocket.getBoundingClientRect();
+
+    // Calculates the center of my secret pocket.
+    const pocketX = pocketRect.left + pocketRect.width / 2;
+    const pocketY = pocketRect.top + pocketRect.height / 2;
+
+    // Aims my cue directly at the secret pocket.
+    aimCueAt(pocketX, pocketY);
+
+    try {
+
+        // Respects the user's reduced motion preference.
+        if (!window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches) {
+
+            // Reuses my existing billiards animations.
+            await strikeCue();
+            await rollCueBall(pocketX, pocketY);
+        }
+
+    } catch (error) {
+
+        console.error("Unable to animate secret shot.", error);
+    }
+
+    // Unleashes Donkey Kong upon the unsuspecting user.
+    kongDialog.showModal();
+
+    // Returns my sound effect to its starting position.
+    kongSound.currentTime = 0;
+
+    // Prevents my professor from going deaf.
+    kongSound.volume = 0.5;
+
+    // Plays my monkey noises.
+    kongSound.play().catch(function(error) {
+
+        console.error("Unable to play monkey noises.", error);
+    });
+}
+
+
+// Activates my easter egg when the secret pocket is selected.
+secretPocket.addEventListener("click", shootSecretPocket);
+
+
+// Allows the user to escape from Donkey Kong.
+closeKong.addEventListener("click", function() {
+
+    kongDialog.close();
+});
+
+
+// Stops the monkey noises and resets my pool table.
+// Also works when the user dismisses Donkey Kong
+// using the Escape key.
+kongDialog.addEventListener("close", function() {
+
+    kongSound.pause();
+    kongSound.currentTime = 0;
+
+    resetTable();
+});
+

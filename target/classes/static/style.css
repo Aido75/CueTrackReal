@@ -746,3 +746,56 @@ dialog::backdrop {
     background-color: #739eac;
     border-radius: 0 1px 1px 0;
 }
+
+
+
+/* 17. Donkey Kong Easter Egg */
+
+/* Makes my secret pocket look like a normal pocket */
+#secretPocket {
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Highlights my secret pocket when selected */
+#secretPocket:hover,
+#secretPocket:focus-visible {
+    background: #030504;
+    border-color: #86efac;
+
+    box-shadow: 0 0 15px #86efac88;
+}
+
+/* Styles my unexpected Donkey Kong encounter */
+#kongDialog {
+    width: 800px;
+    max-width: 90vw;
+
+    text-align: center;
+    background-color: #080808;
+    border: 3px solid #facc15;
+}
+
+/* Darkens the entire webpage behind Donkey Kong */
+#kongDialog::backdrop {
+    background-color: #000e;
+}
+
+/* Displays Donkey Kong in all his glory */
+#kongDialog img {
+    display: block;
+
+    width: 100%;
+    max-height: 60vh;
+
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+/* Styles my Donkey Kong announcement */
+#kongDialog h2 {
+    color: #facc15;
+    font-size: 36px;
+}
+
