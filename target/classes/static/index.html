@@ -43,6 +43,90 @@
             improve your billiards performance.</p>
     </section>
 
+    <!-- Interactive billiards table for homepage navigation -->
+    <div class="table-stage">
+
+        <!-- Wooden exterior of my pool table -->
+        <div class="pool-table">
+
+            <!-- Green playing surface -->
+            <div class="felt"></div>
+
+            <!-- Decorative diamonds along my top rail -->
+            <div class="rail-diamond" style="top: 2.5%; left: 15%;"></div>
+            <div class="rail-diamond" style="top: 2.5%; left: 26.7%;"></div>
+            <div class="rail-diamond" style="top: 2.5%; left: 38.3%;"></div>
+            <div class="rail-diamond" style="top: 2.5%; left: 61.7%;"></div>
+            <div class="rail-diamond" style="top: 2.5%; left: 73.3%;"></div>
+            <div class="rail-diamond" style="top: 2.5%; left: 85%;"></div>
+
+            <!-- Decorative diamonds along my bottom rail -->
+            <div class="rail-diamond" style="top: 97.5%; left: 15%;"></div>
+            <div class="rail-diamond" style="top: 97.5%; left: 26.7%;"></div>
+            <div class="rail-diamond" style="top: 97.5%; left: 38.3%;"></div>
+            <div class="rail-diamond" style="top: 97.5%; left: 61.7%;"></div>
+            <div class="rail-diamond" style="top: 97.5%; left: 73.3%;"></div>
+            <div class="rail-diamond" style="top: 97.5%; left: 85%;"></div>
+
+            <!-- Decorative diamonds along my left rail -->
+            <div class="rail-diamond" style="top: 28.5%; left: 1.4%;"></div>
+            <div class="rail-diamond" style="top: 50%; left: 1.4%;"></div>
+            <div class="rail-diamond" style="top: 71.5%; left: 1.4%;"></div>
+
+            <!-- Decorative diamonds along my right rail -->
+            <div class="rail-diamond" style="top: 28.5%; left: 98.6%;"></div>
+            <div class="rail-diamond" style="top: 50%; left: 98.6%;"></div>
+            <div class="rail-diamond" style="top: 71.5%; left: 98.6%;"></div>
+
+            <!-- Pockets along the top of my table -->
+            <a href="/log-game.html" class="pool-pocket top-left">
+                <span class="pocket-label">Log Game</span>
+            </a>
+
+            <a href="/statistics.html" class="pool-pocket top-middle">
+                <span class="pocket-label">Statistics</span>
+            </a>
+
+            <a href="/practice.html" class="pool-pocket top-right">
+                <span class="pocket-label">Log Practice</span>
+            </a>
+
+            <!-- Pockets along the bottom of my table -->
+            <a href="/game-history.html" class="pool-pocket bottom-left">
+                <span class="pocket-label">Game History</span>
+            </a>
+
+            <!-- Decorative pocket with no navigation -->
+            <div class="pool-pocket bottom-middle"></div>
+
+            <a href="/practice-history.html" class="pool-pocket bottom-right">
+                <span class="pocket-label">Practice History</span>
+            </a>
+
+            <!-- Controls the rotation of my cue stick.
+                 The pivot is positioned at the center of my ball. -->
+            <div class="cue-pivot" id="cuePivot">
+
+                <!-- Physical appearance of my cue stick -->
+                <div class="cue-stick" id="cueStick">
+
+                    <!-- Individual parts of my cue stick -->
+                    <div class="cue-butt"></div>
+                    <div class="cue-grip"></div>
+                    <div class="cue-ferrule"></div>
+                    <div class="cue-tip"></div>
+
+                </div>
+
+            </div>
+
+            <!-- Cue ball positioned in the center of my table -->
+            <div class="cue-ball" id="cueBall"></div>
+
+        </div>
+
+    </div>
+
     <!-- Overview of the user's billiards performance -->
     <section>
         <h2>Performance at a Glance</h2>
@@ -72,21 +156,8 @@
 
         </div>
 
-        <a href="/statistics.html">View Detailed Statistics</a>
-
     </section>
-    <!-- section with quick assess links to game features-->
-    <section>
-        <h2>Get Started</h2>
-        <p>Record your games and practice sessions, or review
-        your previous performance.</p>
 
-        <a href="/log-game.html">Log a Game</a>
-        <a href="/game-history.html">View Game History</a>
-        <a href="/statistics.html">View Statistics</a>
-        <a href="/practice.html">Log a Practice Session</a>
-        <a href="/practice-history.html">View Practice History</a>
-    </section>
 </main>
 
 <!-- footer-->
@@ -96,6 +167,9 @@
 
 <!-- Loads the homepage performance overview -->
 <script src="/dashboard.js"></script>
+
+<!-- Controls my interactive billiards table -->
+<script src="/home.js"></script>
 
 </body>
 </html>
