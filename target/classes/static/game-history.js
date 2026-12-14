@@ -115,6 +115,27 @@ async function loadGames() {
     // clears out the old rows so we do not get duplicates when reloading the table.
     tableBody.innerHTML = "";
 
+    // Displays a message if no games have been recorded.
+    if (games.length === 0) {
+
+        // Creates a row and cell for my empty history message.
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        // Allows my message to span all ten table columns.
+        cell.colSpan = 10;
+
+        cell.className = "empty-history";
+        cell.textContent =
+            "No games recorded yet. Log your first game to get started!";
+
+        // Adds my message to the history table.
+        row.appendChild(cell);
+        tableBody.appendChild(row);
+
+        return;
+    }
+
     // loops through all the games returned by the backend, one at a time.
     for (const game of games) {
 

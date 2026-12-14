@@ -88,6 +88,27 @@ async function loadPracticeSessions() {
     // duplicate sessions every time the table is refreshed.
     tableBody.innerHTML = "";
 
+    // Displays a message if no practice sessions have been recorded.
+    if (sessions.length === 0) {
+
+        // Creates a row and cell for my empty history message.
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        // Allows my message to span all ten table columns.
+        cell.colSpan = 10;
+
+        cell.className = "empty-history";
+        cell.textContent =
+            "No practice sessions recorded yet. Log your first session to get started!";
+
+        // Adds my message to the history table.
+        row.appendChild(cell);
+        tableBody.appendChild(row);
+
+        return;
+    }
+
     // Creates a new row for each practice session
     for (const session of sessions) {
 

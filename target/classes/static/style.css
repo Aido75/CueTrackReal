@@ -799,3 +799,48 @@ dialog::backdrop {
     font-size: 36px;
 }
 
+/* 18. Homepage Refinements */
+
+/* Centers my homepage introduction
+   and reduces unnecessary vertical spacing */
+.home-introduction {
+    text-align: center;
+    padding: 16px 24px;
+    margin-bottom: 8px;
+}
+
+/* Styles my homepage welcome message */
+.home-introduction h2 {
+    color: #86efac;
+    font-size: 28px;
+    margin: 0;
+}
+
+/* Provides instructions for using my interactive table */
+.home-introduction p {
+    color: #91aa9b;
+    font-size: 15px;
+    margin: 6px 0 0;
+}
+
+/* 19. Empty Graph Styling */
+
+/* Displays a message when there is no recorded
+   data available for a performance graph. */
+.chart-empty {
+    text-align: center;
+    color: #91aa9b;
+    padding: 40px 20px;
+    font-size: 16px;
+}
+
+/* 20. Empty History Table Styling */
+
+/* Displays a centered message when the user
+   has no recorded games or practice sessions. */
+.empty-history {
+    text-align: center;
+    color: #91aa9b;
+    padding: 40px 20px;
+    font-size: 16px;
+}

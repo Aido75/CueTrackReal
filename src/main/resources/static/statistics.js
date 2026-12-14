@@ -15,6 +15,25 @@ function formatDecimal(value, suffix = "") {
     return value.toFixed(1) + suffix;
 }
 
+// Displays a message when a graph has no data.
+function displayEmptyGraph(canvasId, message) {
+
+    // Retrieves the canvas associated with my graph.
+    const canvas = document.getElementById(canvasId);
+
+    // Hides the empty canvas.
+    canvas.hidden = true;
+
+    // Creates a paragraph containing my message.
+    const emptyMessage = document.createElement("p");
+
+    emptyMessage.className = "chart-empty";
+    emptyMessage.textContent = message;
+
+    // Displays the message in place of my graph.
+    canvas.after(emptyMessage);
+}
+
 // Retrieves and displays game statistics
 async function loadGameStatistics() {
 
@@ -60,6 +79,17 @@ async function loadGameStatistics() {
         // if they do, display the longest run. otherwise show a dash.
         document.getElementById("longestRun").textContent =
             stats.totalGames > 0 ? stats.longestRun : "—";
+
+        // Checks whether any games have been recorded.
+        if (stats.totalGames === 0) {
+
+            displayEmptyGraph(
+                "winLossChart",
+                "No games recorded yet. Log your first game to get started!"
+            );
+
+            return;
+        }
 
         // locates the canvas that I created in my HTML.
         const canvas = document.getElementById("winLossChart");
@@ -169,6 +199,28 @@ async function loadScratchesChart() {
         }
 
         const games = await response.json();
+
+        // Checks whether there are any games available
+        // before creating my performance graphs.
+        if (games.length === 0) {
+
+            displayEmptyGraph(
+                "scratchesChart",
+                "Record a game to begin tracking your scratches."
+            );
+
+            displayEmptyGraph(
+                "longestRunChart",
+                "Record a game to begin tracking your longest runs."
+            );
+
+            displayEmptyGraph(
+                "winRateChart",
+                "Record a game to begin tracking your win rate."
+            );
+
+            return;
+        }
 
         // sorts games from oldest to newest.
         // uses the game ID to order games played on the same date.
@@ -368,6 +420,17 @@ async function loadPracticeDurationChart() {
         }
 
         const sessions = await response.json();
+
+        // Checks whether any practice sessions exist.
+        if (sessions.length === 0) {
+
+            displayEmptyGraph(
+                "practiceDurationChart",
+                "Log your first practice session to begin tracking your practice time."
+            );
+
+            return;
+        }
 
         // sorts my practice sessions from oldest to newest.
         sessions.sort((a, b) =>
